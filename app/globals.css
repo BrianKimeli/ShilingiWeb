@@ -1,13 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --shilingi-green: #008060;
-  --shilingi-surface: #fafaf8;
+  --surface: #f9f7f3;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f2efe8;
+  --border-subtle: #e5e0d5;
+  --ink-primary: #1c1f1d;
+  --ink-secondary: #575d59;
+  --ink-muted: #767d78;
+  --accent: #0f6e56;
+  --accent-hover: #0b5643;
+  --accent-soft: rgba(15, 110, 86, 0.1);
+  --shilingi-green: var(--accent);
+  --shilingi-surface: var(--surface);
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Playfair Display', Georgia, Cambria, serif;
   --font-body: 'Merriweather', Georgia, serif;
   color-scheme: light;
+}
+
+.dark {
+  --surface: #121514;
+  --surface-elevated: #191e1c;
+  --surface-subtle: #202624;
+  --border-subtle: #2a322f;
+  --ink-primary: #e7eae8;
+  --ink-secondary: #a2aba6;
+  --ink-muted: #7e8782;
+  --accent: #34a885;
+  --accent-hover: #299373;
+  --accent-soft: rgba(52, 168, 133, 0.14);
+  color-scheme: dark;
 }
 
 .shilingi-logo {
@@ -24,20 +50,20 @@
 }
 
 @theme inline {
-  --color-shilingi-green: var(--shilingi-green);
-  --color-shilingi-surface: var(--shilingi-surface);
+  --color-shilingi-green: var(--accent);
+  --color-shilingi-surface: var(--surface);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
 }
 
 body {
-  background-color: var(--shilingi-surface);
-  color: #0f172a;
+  background-color: var(--surface);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* World-class Publication Masthead Styling */
 .times-masthead {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 800;
@@ -51,30 +77,11 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* Distraction-Free Longform Prose Reading */
-.article-prose {
-  font-family: 'Merriweather', Georgia, serif;
-  font-size: 1.125rem;
-  line-height: 1.9;
-  color: #27272a;
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.article-prose-p {
-  margin-bottom: 1.75rem;
-  font-size: 1.125rem;
-  line-height: 1.9;
-  color: #27272a;
-}
-
-.article-prose li {
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  color: #27272a;
-}
-
-.article-prose-heading {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

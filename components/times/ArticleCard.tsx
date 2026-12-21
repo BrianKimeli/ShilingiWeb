@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { Newspaper, Sparkles, Clock, User } from "lucide-react";
+import { Sparkles, Clock } from "lucide-react";
 import type { Article } from "@/lib/articles";
 
 export function AuthorLine({ article }: { article: Article }) {
   return (
-    <div className="flex items-center gap-2 text-xs text-slate-500">
-      <span className="flex items-center gap-1 font-semibold text-slate-700">
-        <User className="h-3.5 w-3.5 text-[#008060]" />
-        {article.author}
-      </span>
-      <span>•</span>
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
+      <span className="font-semibold text-[var(--ink-secondary)]">{article.author}</span>
+      <span aria-hidden="true">·</span>
       <span>{article.date}</span>
-      <span>•</span>
-      <span className="flex items-center gap-1">
+      <span aria-hidden="true">·</span>
+      <span className="inline-flex items-center gap-1">
         <Clock className="h-3 w-3" />
         {article.readTimeMinutes} min read
       </span>
@@ -23,32 +20,49 @@ export function AuthorLine({ article }: { article: Article }) {
 export function HeroArticle({ article }: { article: Article }) {
   return (
     <Link href={`/times/${article.slug}`} className="group block">
-      <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs transition hover:border-[#008060]/40 hover:shadow-md">
-        <div className="relative mb-6 flex h-48 sm:h-64 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#008060]/10 via-[#008060]/5 to-emerald-50/40 border border-emerald-500/10">
-          <div className="absolute left-4 top-4 flex gap-2">
-            <span className="rounded-md bg-slate-900 px-3 py-1 text-xs font-bold text-white uppercase tracking-wider">
+      <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] transition hover:border-[var(--accent)]/50">
+        {article.coverImage ? (
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-subtle)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={article.coverImage}
+              alt={article.title}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        ) : (
+          <div className="h-1 w-full bg-[var(--accent)]" />
+        )}
+
+        <div className="p-5 sm:p-7">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-sm bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
               Lead Story
             </span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
+              {article.category}
+            </span>
             {article.isPremium && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                 <Sparkles className="h-3 w-3" /> Insider
               </span>
             )}
           </div>
-          <Newspaper className="h-20 w-20 text-[#008060]/30 transition group-hover:scale-105" strokeWidth={1.2} />
-        </div>
 
-        <p className="text-xs font-bold uppercase tracking-wider text-[#008060]">
-          {article.category}
-        </p>
-        <h2 className="times-headline mt-2 text-2xl leading-snug font-bold text-slate-900 transition group-hover:text-[#008060] sm:text-3xl">
-          {article.title}
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 line-clamp-3">
-          {article.description}
-        </p>
-        <div className="mt-6 border-t border-slate-100 pt-4">
-          <AuthorLine article={article} />
+          <h2 className="times-headline mt-3 text-2xl font-bold leading-snug text-[var(--ink-primary)] transition group-hover:text-[var(--accent)] sm:text-[1.95rem]">
+            {article.title}
+          </h2>
+
+          <p className="mt-2.5 line-clamp-3 font-serif text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            {article.description}
+          </p>
+
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
+            <AuthorLine article={article} />
+            <span className="hidden shrink-0 text-xs font-bold text-[var(--accent)] sm:inline">
+              Read story →
+            </span>
+          </div>
         </div>
       </article>
     </Link>
@@ -59,26 +73,42 @@ export function ArticleRow({ article }: { article: Article }) {
   return (
     <Link
       href={`/times/${article.slug}`}
-      className="group block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#008060]/40 hover:shadow-sm"
+      className="group block h-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 transition hover:border-[var(--accent)]/50 sm:p-5"
     >
-      <article>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#008060]">
-            {article.category}
-          </span>
-          {article.isPremium && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700">
-              <Sparkles className="h-3 w-3 text-amber-500" /> Premium
-            </span>
+      <article className="flex h-full flex-col justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                {article.category}
+              </span>
+              {article.isPremium && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                  <Sparkles className="h-3 w-3" /> Insider
+                </span>
+              )}
+            </div>
+            <h3 className="times-headline mt-1.5 text-lg font-bold leading-snug text-[var(--ink-primary)] transition group-hover:text-[var(--accent)]">
+              {article.title}
+            </h3>
+            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {article.description}
+            </p>
+          </div>
+
+          {article.coverImage && (
+            <div className="h-18 w-22 shrink-0 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)] sm:h-20 sm:w-24">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={article.coverImage}
+                alt={article.title}
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            </div>
           )}
         </div>
-        <h3 className="times-headline mt-2 text-xl font-bold leading-snug text-slate-900 group-hover:text-[#008060]">
-          {article.title}
-        </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
-          {article.description}
-        </p>
-        <div className="mt-4 border-t border-slate-100 pt-3">
+
+        <div className="border-t border-[var(--border-subtle)] pt-2.5">
           <AuthorLine article={article} />
         </div>
       </article>
@@ -88,8 +118,10 @@ export function ArticleRow({ article }: { article: Article }) {
 
 export function SectionDivider({ label }: { label: string }) {
   return (
-    <div className="my-8 flex items-center justify-between border-b border-slate-200 pb-3">
-      <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800">{label}</h2>
+    <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+      <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
+        {label}
+      </h2>
     </div>
   );
 }

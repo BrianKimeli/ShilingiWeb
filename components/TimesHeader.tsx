@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Search, Rss } from "lucide-react";
-import { APP_NAME } from "@/lib/site";
+import { APP_NAME, APP_URL } from "@/lib/site";
 import { categoriesList } from "@/lib/articles";
 import SearchModal from "./times/SearchModal";
+import ThemeToggle from "./ThemeToggle";
 
 export default function TimesHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -15,11 +16,9 @@ export default function TimesHeader() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > 120 && currentScrollY > lastScrollY) {
-        // Scrolling down -> Hide header for maximum screen reading space
+      if (currentScrollY > 140 && currentScrollY > lastScrollY) {
         setIsVisible(false);
       } else {
-        // Scrolling up -> Reveal header
         setIsVisible(true);
       }
       setLastScrollY(currentScrollY);
@@ -30,100 +29,104 @@ export default function TimesHeader() {
   }, [lastScrollY]);
 
   const today = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
+    weekday: "short",
+    month: "short",
     day: "numeric",
+    year: "numeric",
   });
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-slate-200/80 bg-white/98 backdrop-blur-md transition-transform duration-300 ${
-          isVisible ? "translate-y-0 shadow-xs" : "-translate-y-full shadow-none"
+        className={`sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface)]/95 backdrop-blur-md transition-transform duration-300 ${
+          isVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          {/* Top Utility Bar */}
-          <div className="flex items-center justify-between py-2 text-xs text-slate-500 border-b border-slate-100">
-            <div className="flex items-center gap-3">
-              <time dateTime={new Date().toISOString().split("T")[0]}>{today}</time>
-              <span className="hidden sm:inline text-slate-300">•</span>
-              <span className="hidden sm:inline-flex items-center gap-1 font-semibold text-[#008060]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#008060] animate-pulse" />
+          {/* Compact utility row */}
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] py-1.5 text-[11px] text-[var(--ink-secondary)] sm:text-xs">
+            <div className="flex min-w-0 items-center gap-2">
+              <time dateTime={new Date().toISOString().split("T")[0]} className="truncate">
+                {today}
+              </time>
+              <span className="hidden text-[var(--border-subtle)] sm:inline" aria-hidden="true">
+                |
+              </span>
+              <span className="hidden font-semibold text-[var(--accent)] sm:inline">
                 Daily Edition
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-1.5 font-medium text-slate-600 hover:text-[#008060] transition"
+                aria-label="Search articles"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden sm:inline rounded border border-slate-300 bg-slate-100 px-1 py-0.5 text-[10px] font-mono text-slate-500">
+                <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1 py-0.5 font-mono text-[10px] text-[var(--ink-muted)] sm:inline">
                   ⌘K
                 </kbd>
               </button>
 
-              <span className="text-slate-300">|</span>
+              <ThemeToggle />
 
               <Link
                 href="/feed.xml"
                 target="_blank"
-                className="hidden sm:flex items-center gap-1 font-semibold text-slate-600 hover:text-[#008060] transition"
+                aria-label="RSS Feed"
+                title="RSS Feed"
+                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
               >
-                <Rss className="h-3.5 w-3.5 text-amber-600" />
-                <span>RSS Feed</span>
+                <Rss className="h-3.5 w-3.5" />
               </Link>
 
               <a
-                href="https://shilingiapp.vercel.app"
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-[#008060] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#006b4f]"
+                className="inline-flex h-8 items-center rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
               >
-                {APP_NAME} App
+                {APP_NAME}
               </a>
             </div>
           </div>
 
-          {/* High-Impact Centered Masthead & Subtitle */}
-          <div className="pb-4 pt-3.5 text-center">
-            <Link href="/times" className="inline-block group">
-              <div className="flex items-center justify-center gap-3">
-                <span className="times-masthead text-3xl sm:text-5xl font-extrabold italic tracking-tight text-slate-900 group-hover:text-[#008060] transition-colors">
-                  The Shilingi Times
-                </span>
-              </div>
+          {/* Refined compact masthead */}
+          <div className="py-2.5 text-center sm:py-3.5">
+            <Link href="/times" className="group inline-block">
+              <span className="times-masthead text-2xl font-extrabold italic tracking-tight text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+                The Shilingi Times
+              </span>
             </Link>
-            <div className="mx-auto mt-2 h-0.5 w-24 bg-gradient-to-r from-transparent via-[#008060] to-transparent" />
-            <p className="mt-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#008060]">
-              Your Financial Daily
+            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-[11px]">
+              Plain Money Talk for East Africa
             </p>
           </div>
 
-          {/* Scalable Category Beats Bar */}
-          <div className="border-t border-slate-100 py-2 overflow-x-auto scrollbar-none">
-            <nav className="flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-slate-600 shrink-0">
+          {/* Scrollable compact beat navigation */}
+          <nav
+            aria-label="Editorial Beats"
+            className="scrollbar-none flex items-center gap-1 overflow-x-auto border-t border-[var(--border-subtle)] py-1.5 sm:justify-center sm:gap-1.5"
+          >
+            <Link
+              href="/times"
+              className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:text-[13px]"
+            >
+              Top Stories
+            </Link>
+            {categoriesList.map((cat) => (
               <Link
-                href="/times"
-                className="rounded-lg px-3 py-1 font-semibold text-slate-900 hover:bg-slate-100 transition"
+                key={cat}
+                href={`/times/category/${encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
+                className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:text-[13px]"
               >
-                Top Stories
+                {cat}
               </Link>
-              {categoriesList.map((cat) => (
-                <Link
-                  key={cat}
-                  href={`/times/category/${encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
-                  className="whitespace-nowrap rounded-lg px-3 py-1 transition hover:bg-slate-100 hover:text-[#008060]"
-                >
-                  {cat}
-                </Link>
-              ))}
-            </nav>
-          </div>
+            ))}
+          </nav>
         </div>
       </header>
 

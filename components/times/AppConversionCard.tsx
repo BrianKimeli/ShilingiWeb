@@ -4,30 +4,27 @@ import GooglePlayButton from "../GooglePlayButton";
 
 export default function AppConversionCard() {
   return (
-    <div className="my-10 overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-[#008060]/10 via-[#008060]/5 to-emerald-50/50 p-6 shadow-sm sm:p-8">
-      <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left justify-between gap-6">
-        <div className="flex flex-col items-center sm:flex-row sm:items-start gap-4">
-          <div className="shrink-0 rounded-2xl bg-[#008060] p-3 shadow-md">
-            <ShilingiLogo size={44} priority framed />
+    <div className="my-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 sm:p-6">
+      <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:items-center sm:text-left">
+        <div className="flex flex-col items-center gap-3.5 sm:flex-row sm:items-center">
+          <div className="shrink-0 rounded-xl bg-[var(--accent)] p-2.5">
+            <ShilingiLogo size={36} priority framed />
           </div>
           <div>
-            <span className="inline-block rounded-full bg-[#008060]/10 px-3 py-1 text-xs font-semibold text-[#008060]">
-              Official Financial Tracker App
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Shilingi App
             </span>
-            <h3 className="times-headline mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
-              Master Your M-Pesa & Bank Cashflow
+            <h3 className="times-headline mt-0.5 text-lg font-bold text-[var(--ink-primary)] sm:text-xl">
+              Track Your M-Pesa and Chama Cashflow
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 max-w-lg">
-              Stop guessing where your money goes. Track Paybills, Tills, Chama pools, and budget categories automatically with 100% privacy.
+            <p className="mt-1 max-w-md text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              See where your money goes across Paybills, Tills, and savings circles without spreadsheets.
             </p>
           </div>
         </div>
 
-        <div className="shrink-0 flex flex-col items-center sm:items-end justify-center">
-          <GooglePlayButton variant="dark" className="!px-5 !py-3" />
-          <p className="mt-2 text-xs font-medium text-slate-500">
-            Free Download · 4.9★ Rating
-          </p>
+        <div className="shrink-0">
+          <GooglePlayButton variant="dark" className="!px-4 !py-2.5" />
         </div>
       </div>
     </div>

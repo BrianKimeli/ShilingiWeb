@@ -1,56 +1,154 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import { Mail, CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
 
-export default function NewsletterBox() {
+type NewsletterBoxProps = {
+  compact?: boolean;
+};
+
+export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes("@")) return;
-    setSubmitted(true);
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes("@")) return;
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed, source: "morning-brief" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || "Could not complete your signup. Please try again.");
+        return;
+      }
+      setSubmittedMessage(
+        data?.message || "You are subscribed. Watch your inbox for our next briefing."
+      );
+      setEmail("");
+    } catch {
+      setError("Network error while subscribing. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  return (
-    <section className="my-12 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 p-6 text-white shadow-lg sm:p-10">
-      <div className="mx-auto max-w-xl text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#008060] text-white shadow-md">
-          <Mail className="h-6 w-6" />
+  if (compact) {
+    return (
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
+        <div className="flex items-center gap-2 text-[var(--accent)]">
+          <Mail className="h-4 w-4" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em]">
+            Morning Brief
+          </span>
         </div>
-        <h2 className="times-headline text-2xl font-bold tracking-tight sm:text-3xl text-white">
-          The Shilingi Morning Brief
-        </h2>
-        <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
-          Get plain-English Kenyan money breakdowns, T-bill yield alerts, and chama tips delivered to your inbox every Tuesday morning.
+        <h3 className="times-headline mt-2 text-base font-bold text-[var(--ink-primary)]">
+          Smart money notes, straight to your inbox
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          Free weekly insights on saving, yields, and East African markets.
         </p>
 
-        {submitted ? (
-          <div className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#008060]/20 p-4 text-emerald-300 border border-[#008060]/40">
-            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-            <span className="text-sm font-semibold">You're subscribed! Check your inbox for Tuesday's edition.</span>
+        {submittedMessage ? (
+          <div className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-2.5 text-xs font-medium text-[var(--ink-primary)]">
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+            <span>{submittedMessage}</span>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row items-center gap-3">
+          <form onSubmit={handleSubmit} className="mt-3 space-y-2">
             <input
               type="email"
               required
-              placeholder="Enter your email address..."
+              placeholder="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3.5 text-sm text-white placeholder-slate-400 outline-hidden transition focus:border-[#008060] focus:ring-2 focus:ring-[#008060]/40"
+              disabled={loading}
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-xs text-[var(--ink-primary)] placeholder-[var(--ink-muted)] outline-hidden transition focus:border-[var(--accent)] disabled:opacity-60"
             />
             <button
               type="submit"
-              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#008060] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#006b4f] active:scale-95"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
             >
-              Subscribe Free <ArrowRight className="h-4 w-4" />
+              {loading ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Joining...
+                </>
+              ) : (
+                <>
+                  Subscribe Free <ArrowRight className="h-3.5 w-3.5" />
+                </>
+              )}
             </button>
           </form>
         )}
-        <p className="mt-3 text-xs text-slate-400">
-          Join 8,400+ smart savers in Nairobi & across East Africa. No spam, un-subscribe anytime.
+
+        {error && <p className="mt-2 text-[11px] font-medium text-rose-500">{error}</p>}
+      </section>
+    );
+  }
+
+  return (
+    <section className="my-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-6 sm:p-8">
+      <div className="mx-auto max-w-lg text-center">
+        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+          <Mail className="h-5 w-5" />
+        </div>
+        <h2 className="times-headline text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+          The Shilingi Morning Brief
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Plain-spoken money breakdowns, Treasury updates, and practical chama notes delivered straight to your inbox.
+        </p>
+
+        {submittedMessage ? (
+          <div className="mt-5 flex items-center justify-center gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3.5 text-sm font-medium text-[var(--ink-primary)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <span>{submittedMessage}</span>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] outline-hidden transition focus:border-[var(--accent)] disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:w-auto"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Joining...
+                </>
+              ) : (
+                <>
+                  Subscribe <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </form>
+        )}
+
+        {error && <p className="mt-2.5 text-xs font-medium text-rose-500">{error}</p>}
+
+        <p className="mt-3 text-xs text-[var(--ink-muted)]">
+          Free editorial briefing. Zero spam, unsubscribe anytime.
         </p>
       </div>
     </section>

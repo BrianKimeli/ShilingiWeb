@@ -1,0 +1,65 @@
+"use client";
+
+import React, { useState } from "react";
+import { ArticleRow, SectionDivider } from "@/components/times/ArticleCard";
+import type { Article, ArticleCategory } from "@/lib/articles";
+
+type Props = {
+  articles: Article[];
+  categories: ArticleCategory[];
+};
+
+export default function TimesFeedClient({ articles, categories }: Props) {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+
+  const filteredArticles =
+    selectedCategory === "All"
+      ? articles
+      : articles.filter((a) => a.category.toLowerCase() === selectedCategory.toLowerCase());
+
+  return (
+    <section className="mt-8">
+      <SectionDivider label="Latest Stories" />
+
+      <div className="scrollbar-none mb-5 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setSelectedCategory("All")}
+          className={`whitespace-nowrap rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+            selectedCategory === "All"
+              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+              : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--ink-primary)]"
+          }`}
+        >
+          All ({articles.length})
+        </button>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setSelectedCategory(cat)}
+            className={`whitespace-nowrap rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+              selectedCategory === cat
+                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--ink-primary)]"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {filteredArticles.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {filteredArticles.map((article) => (
+            <ArticleRow key={article.slug} article={article} />
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] py-10 text-center text-sm text-[var(--ink-muted)]">
+          No stories in this beat yet. Check back soon.
+        </p>
+      )}
+    </section>
+  );
+}

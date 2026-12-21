@@ -2,236 +2,131 @@
 
 import React, { useState } from "react";
 import {
-  Coffee,
+  HeartHandshake,
   CheckCircle,
-  Sparkles,
   X,
   Smartphone,
-  CreditCard,
-  Globe,
+  ExternalLink,
+  Copy,
+  Check,
   Mail,
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { Writer } from "@/lib/writers";
+import type { PlatformSupportSettings } from "@/lib/types";
 
-type TipModalProps = {
-  writer: Writer;
+type SupportModalProps = {
+  settings: PlatformSupportSettings;
   isOpen: boolean;
   onClose: () => void;
 };
 
-export function TipWriterModal({ writer, isOpen, onClose }: TipModalProps) {
-  const [rail, setRail] = useState<"mpesa" | "global">("mpesa");
-  const [kesAmount, setKesAmount] = useState<number>(100);
-  const [usdAmount, setUsdAmount] = useState<number>(5);
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
+function CopyRow({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
 
-  if (!isOpen) return null;
-
-  const handleTipSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSent(true);
-    }, 1200);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white p-6 shadow-2xl animate-in fade-in zoom-in duration-200">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2.5">
+      <div className="min-w-0">
+        <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+          {label}
+        </span>
+        <span className="block truncate font-mono text-sm font-bold text-[var(--ink-primary)]">
+          {value}
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5 text-[var(--accent)]" /> Copied
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5" /> Copy
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
+
+export function SupportPlatformModal({ settings, isOpen, onClose }: SupportModalProps) {
+  if (!isOpen) return null;
+
+  const hasMpesa = Boolean(settings.mpesaPaybill || settings.mpesaTill);
+  const hasLink = Boolean(settings.supportUrl);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 text-[var(--ink-primary)] shadow-2xl">
         <button
+          type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+          aria-label="Close modal"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-[var(--ink-muted)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)]"
         >
           <X className="h-5 w-5" />
         </button>
 
-        {sent ? (
-          <div className="py-6 text-center">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#008060]">
-              <CheckCircle className="h-8 w-8" />
-            </div>
-            <h3 className="times-headline text-xl font-bold text-slate-900">
-              {rail === "mpesa" ? "M-Pesa STK Push Sent!" : "Payment Confirmed!"}
-            </h3>
-            <p className="mt-2 text-sm text-slate-600">
-              {rail === "mpesa" ? (
-                <>
-                  Please check your phone (<strong>{phone || "07XX XXX XXX"}</strong>) and enter your M-Pesa PIN to complete your tip of{" "}
-                  <strong className="text-slate-900">KES {kesAmount}</strong> to {writer.name}.
-                </>
-              ) : (
-                <>
-                  Thank you for backing independent journalism! Your international tip of{" "}
-                  <strong className="text-slate-900">${usdAmount} USD</strong> has been received for {writer.name}.
-                </>
-              )}
-            </p>
-            <button
-              onClick={() => {
-                setSent(false);
-                onClose();
-              }}
-              className="mt-6 w-full rounded-xl bg-[#008060] py-3 text-sm font-semibold text-white transition hover:bg-[#006b4f]"
-            >
-              Done
-            </button>
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <HeartHandshake className="h-5 w-5" />
           </div>
-        ) : (
           <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <Coffee className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="times-headline text-lg font-bold text-slate-900">
-                  Tip {writer.name}
-                </h3>
-                <p className="text-xs text-slate-500">{writer.role}</p>
-              </div>
-            </div>
-
-            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Support independent African and global financial journalism. 100% of your tip goes directly to the writer.
-            </p>
-
-            {/* Payment Rail Toggle (Kenyan M-Pesa vs Global Card) */}
-            <div className="mt-4 flex rounded-xl border border-slate-200 bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => setRail("mpesa")}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition ${
-                  rail === "mpesa"
-                    ? "bg-white text-[#008060] shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Smartphone className="h-3.5 w-3.5" />
-                <span>M-Pesa (Kenya)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRail("global")}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition ${
-                  rail === "global"
-                    ? "bg-white text-[#008060] shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>Global / Card</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleTipSubmit} className="mt-5 space-y-4">
-              {rail === "mpesa" ? (
-                <>
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Select Amount (KES)
-                    </label>
-                    <div className="mt-2 grid grid-cols-4 gap-2">
-                      {[50, 100, 250, 500].map((val) => (
-                        <button
-                          key={val}
-                          type="button"
-                          onClick={() => setKesAmount(val)}
-                          className={`rounded-lg py-2 text-sm font-semibold border transition ${
-                            kesAmount === val
-                              ? "border-[#008060] bg-[#008060]/10 text-[#008060]"
-                              : "border-slate-200 text-slate-700 hover:border-slate-300"
-                          }`}
-                        >
-                          KES {val}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      M-Pesa Mobile Number
-                    </label>
-                    <div className="mt-1.5 flex items-center rounded-xl border border-slate-300 bg-white px-3 py-2.5 focus-within:border-[#008060] focus-within:ring-2 focus-within:ring-[#008060]/20">
-                      <Smartphone className="h-4 w-4 text-slate-400 shrink-0 mr-2" />
-                      <input
-                        type="tel"
-                        required
-                        placeholder="0712345678"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full text-sm text-slate-900 outline-hidden"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full rounded-xl bg-[#008060] py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#006b4f] disabled:opacity-50"
-                  >
-                    {loading ? "Triggering M-Pesa..." : `Send KES ${kesAmount} Tip via M-Pesa`}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Select Amount (USD)
-                    </label>
-                    <div className="mt-2 grid grid-cols-4 gap-2">
-                      {[3, 5, 10, 25].map((val) => (
-                        <button
-                          key={val}
-                          type="button"
-                          onClick={() => setUsdAmount(val)}
-                          className={`rounded-lg py-2 text-sm font-semibold border transition ${
-                            usdAmount === val
-                              ? "border-[#008060] bg-[#008060]/10 text-[#008060]"
-                              : "border-slate-200 text-slate-700 hover:border-slate-300"
-                          }`}
-                        >
-                          ${val}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Email for Receipt
-                    </label>
-                    <div className="mt-1.5 flex items-center rounded-xl border border-slate-300 bg-white px-3 py-2.5 focus-within:border-[#008060] focus-within:ring-2 focus-within:ring-[#008060]/20">
-                      <Mail className="h-4 w-4 text-slate-400 shrink-0 mr-2" />
-                      <input
-                        type="email"
-                        required
-                        placeholder="name@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full text-sm text-slate-900 outline-hidden"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50"
-                  >
-                    <CreditCard className="h-4 w-4 text-emerald-400" />
-                    <span>{loading ? "Processing..." : `Send $${usdAmount} Tip (Card / Apple Pay)`}</span>
-                  </button>
-                </>
-              )}
-            </form>
+            <h3 className="times-headline text-lg font-bold text-[var(--ink-primary)]">
+              {settings.supportHeadline}
+            </h3>
+            <p className="text-xs text-[var(--ink-muted)]">Reader-backed platform</p>
           </div>
-        )}
+        </div>
+
+        <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          {settings.supportDescription}
+        </p>
+
+        <div className="mt-5 space-y-3">
+          {hasMpesa && (
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                <Smartphone className="h-3.5 w-3.5" /> M-Pesa Direct
+              </div>
+              {settings.mpesaPaybill && (
+                <CopyRow label="Paybill Number" value={settings.mpesaPaybill} />
+              )}
+              {settings.mpesaAccount && (
+                <CopyRow label="Account Name" value={settings.mpesaAccount} />
+              )}
+              {settings.mpesaTill && (
+                <CopyRow label="Buy Goods Till" value={settings.mpesaTill} />
+              )}
+            </div>
+          )}
+
+          {hasLink && settings.supportUrl && (
+            <a
+              href={settings.supportUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] py-3 text-sm font-bold text-white transition hover:bg-[var(--accent-hover)]"
+            >
+              <span>Support Online</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -245,111 +140,120 @@ export function SubscribeInsiderModal({
   onClose: () => void;
 }) {
   const [email, setEmail] = useState("");
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
 
     setLoading(true);
-    setTimeout(() => {
-      // Save locally to subscribers list
-      try {
-        const raw = localStorage.getItem("shilingi_newsletter_subscribers");
-        const list = raw ? JSON.parse(raw) : [];
-        if (!list.includes(email)) {
-          list.push(email);
-          localStorage.setItem("shilingi_newsletter_subscribers", JSON.stringify(list));
-        }
-      } catch (err) {
-        // ignore
-      }
+    setError(null);
 
-      setLoading(false);
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), source: "insider-modal" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || "Could not complete your signup. Please try again.");
+        return;
+      }
+      setStatusMessage(data?.message || "You are subscribed to The Shilingi Times.");
       setSubscribed(true);
-    }, 800);
+    } catch {
+      setError("Network error while subscribing. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white p-6 sm:p-8 shadow-2xl animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 text-[var(--ink-primary)] shadow-2xl sm:p-7">
         <button
+          type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+          aria-label="Close modal"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-[var(--ink-muted)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)]"
         >
           <X className="h-5 w-5" />
         </button>
 
         {subscribed ? (
-          <div className="py-6 text-center">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#008060]">
-              <CheckCircle className="h-8 w-8" />
+          <div className="py-5 text-center">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <CheckCircle className="h-7 w-7" />
             </div>
-            <h3 className="times-headline text-2xl font-bold text-slate-900">
-              You're on the Inside!
+            <h3 className="times-headline text-2xl font-bold text-[var(--ink-primary)]">
+              You are subscribed
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
-              Welcome to <strong>The Shilingi Times Daily Dispatch</strong>. We've added <strong>{email}</strong> to our priority morning briefing.
+            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+              {statusMessage} We added <strong>{email}</strong> to the list.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSubscribed(false);
+                setEmail("");
                 onClose();
               }}
-              className="mt-6 w-full rounded-xl bg-[#008060] py-3 text-sm font-semibold text-white transition hover:bg-[#006b4f]"
+              className="mt-6 w-full rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)]"
             >
               Continue Reading
             </button>
           </div>
         ) : (
           <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-[#008060]">
-                Daily Morning Briefing
-              </span>
-              <span className="text-xs text-slate-400">• Free Forever</span>
-            </div>
+            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+              Free Briefing
+            </span>
 
-            <h3 className="times-headline mt-3 text-2xl font-bold text-slate-900">
-              The Shilingi Times Dispatch
+            <h3 className="times-headline mt-3 text-2xl font-bold text-[var(--ink-primary)]">
+              The Shilingi Dispatch
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Curated market yield updates, fintech intelligence, and plain-English wealth strategies delivered to your inbox every weekday at 6:30 AM.
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Plain-English money talk, Treasury and MMF updates, and practical business insights sent to your inbox.
             </p>
 
-            <form onSubmit={handleSubscribe} className="mt-6 space-y-4">
+            <form onSubmit={handleSubscribe} className="mt-5 space-y-3.5">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Your Email Address
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+                  Email Address
                 </label>
-                <div className="mt-1.5 flex items-center rounded-xl border border-slate-300 bg-white px-3 py-2.5 focus-within:border-[#008060] focus-within:ring-2 focus-within:ring-[#008060]/20">
-                  <Mail className="h-4 w-4 text-slate-400 shrink-0 mr-2" />
+                <div className="mt-1.5 flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2.5 focus-within:border-[var(--accent)]">
+                  <Mail className="mr-2 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
                   <input
                     type="email"
                     required
-                    placeholder="you@company.com"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full text-sm text-slate-900 outline-hidden"
+                    className="w-full bg-transparent text-sm text-[var(--ink-primary)] outline-hidden"
                   />
                 </div>
               </div>
 
+              {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
+
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#008060] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#006b4f] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] py-3 text-sm font-bold text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-50"
               >
-                <span>{loading ? "Joining..." : "Get Free Daily Briefing"}</span>
+                <span>{loading ? "Joining..." : "Subscribe Free"}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                <span>Zero spam. One-click unsubscribe anytime.</span>
+              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>No spam. Unsubscribe anytime.</span>
               </div>
             </form>
           </div>

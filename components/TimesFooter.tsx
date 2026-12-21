@@ -1,98 +1,98 @@
 import Link from "next/link";
-import { APP_NAME, SITE_NAME } from "@/lib/site";
+import { APP_NAME, APP_URL, SITE_NAME } from "@/lib/site";
+import { getSiteSettings, hasPlatformSupportOptions } from "@/lib/payload-articles";
+import SupportPlatformButton from "@/components/times/SupportPlatformButton";
 
-export default function TimesFooter() {
+export default async function TimesFooter() {
+  const siteSettings = await getSiteSettings();
+  const showSupport = hasPlatformSupportOptions(siteSettings);
+
   return (
-    <footer className="border-t border-slate-200 bg-white py-12 text-slate-600">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)] py-10 text-[var(--ink-secondary)]">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div>
-            <h3 className="times-masthead text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="times-masthead text-lg font-bold italic tracking-tight text-[var(--ink-primary)]">
               {SITE_NAME}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              Tech, business, market analysis, policy intelligence, and wealth strategies.
+            <p className="mt-2 max-w-xs text-xs leading-relaxed text-[var(--ink-secondary)]">
+              Clear, grounded reporting on personal finance, business, markets, tech, and policy across East Africa.
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Editorial Beats
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
+              Beats
             </h4>
-            <ul className="mt-3 space-y-2 text-xs font-medium">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium">
               <li>
-                <Link href="/times/category/tech" className="hover:text-[#008060]">
-                  Tech & Innovation
+                <Link href="/times/category/tech" className="hover:text-[var(--accent)]">
+                  Tech
                 </Link>
               </li>
               <li>
-                <Link href="/times/category/business" className="hover:text-[#008060]">
-                  Business & Enterprise
+                <Link href="/times/category/business" className="hover:text-[var(--accent)]">
+                  Business
                 </Link>
               </li>
               <li>
-                <Link href="/times/category/markets" className="hover:text-[#008060]">
-                  Markets & Finance
+                <Link href="/times/category/markets" className="hover:text-[var(--accent)]">
+                  Markets
                 </Link>
               </li>
               <li>
-                <Link href="/times/category/wealth" className="hover:text-[#008060]">
-                  Wealth & Savings
+                <Link href="/times/category/wealth" className="hover:text-[var(--accent)]">
+                  Wealth
                 </Link>
               </li>
               <li>
-                <Link href="/times/category/policy" className="hover:text-[#008060]">
-                  Policy & Regulation
+                <Link href="/times/category/policy" className="hover:text-[var(--accent)]">
+                  Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/times/category/money" className="hover:text-[var(--accent)]">
+                  Money
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Editors & Writers
-            </h4>
-            <ul className="mt-3 space-y-2 text-xs font-medium">
-              <li>
-                <Link href="/times/writers/steve-sumbi" className="hover:text-[#008060]">
-                  Steve Sumbi (Lead Writer & Editor)
-                </Link>
-              </li>
-              <li>
-                <Link href="/times/writers/finesse" className="hover:text-[#008060]">
-                  Finesse (Writer & Tech Lead)
-                </Link>
-              </li>
-              <li>
-                <Link href="/times/writers/felix-omariba" className="hover:text-[#008060]">
-                  Felix Omariba (Growth Lead & Writer)
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Ecosystem
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
+              Platform
             </h4>
             <ul className="mt-3 space-y-2 text-xs font-medium">
               <li>
                 <a
-                  href="https://shilingiapp.vercel.app"
+                  href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#008060] hover:underline"
+                  className="font-semibold text-[var(--accent)] hover:underline"
                 >
-                  Download {APP_NAME} App
+                  {APP_NAME} App
                 </a>
               </li>
+              {showSupport && (
+                <li>
+                  <SupportPlatformButton
+                    settings={siteSettings}
+                    label="Support Our Reporting"
+                  />
+                </li>
+              )}
               <li>
-                <Link href="/privacy" className="hover:text-slate-900">
+                <Link href="/feed.xml" target="_blank" className="hover:text-[var(--accent)]">
+                  RSS Feed
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-[var(--accent)]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-slate-900">
+                <Link href="/terms" className="hover:text-[var(--accent)]">
                   Terms of Service
                 </Link>
               </li>
@@ -100,9 +100,11 @@ export default function TimesFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
-          <p>Global Financial & Tech Media Property.</p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--ink-muted)] sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
+          <p>Independent financial journalism for East Africa and beyond.</p>
         </div>
       </div>
     </footer>
