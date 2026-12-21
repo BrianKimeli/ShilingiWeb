@@ -45,6 +45,7 @@ export default function ArticleClientActions({
   const [likeBusy, setLikeBusy] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
 
+  const [comments, setComments] = useState<PublicComment[]>(initialComments);
   const [authorName, setAuthorName] = useState("");
   const [authorEmail, setAuthorEmail] = useState("");
   const [body, setBody] = useState("");
@@ -102,9 +103,10 @@ export default function ArticleClientActions({
         setCommentError(data?.error || "Could not submit your comment. Please try again.");
         return;
       }
-      setCommentMessage(
-        data?.message || "Thanks! Your comment has been sent for quick editorial review."
-      );
+      if (data?.comment) {
+        setComments((prev) => [data.comment as PublicComment, ...prev]);
+      }
+      setCommentMessage(data?.message || "Comment posted.");
       setAuthorName("");
       setAuthorEmail("");
       setBody("");
@@ -176,11 +178,11 @@ export default function ArticleClientActions({
         )}
       </div>
 
-      {/* Moderated Reader Discussion */}
+      {/* Reader Discussion */}
       <div className="mt-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
           <MessageSquare className="h-4 w-4 text-[var(--accent)]" />
-          <span>Reader Discussion ({initialComments.length})</span>
+          <span>Reader Discussion ({comments.length})</span>
         </div>
 
         <form onSubmit={handleCommentSubmit} className="mt-3.5 space-y-2.5">
@@ -256,8 +258,8 @@ export default function ArticleClientActions({
         </form>
 
         <div className="mt-4 space-y-2.5">
-          {initialComments.length > 0 ? (
-            initialComments.map((comment) => (
+          {comments.length > 0 ? (
+            comments.map((comment) => (
               <div
                 key={comment.id}
                 className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-secondary)]"
@@ -275,7 +277,7 @@ export default function ArticleClientActions({
             ))
           ) : (
             <p className="py-2 text-xs text-[var(--ink-muted)]">
-              No comments yet. Share a thought below and it will appear after a quick review.
+              No comments yet. Be the first to share your thoughts below.
             </p>
           )}
         </div>
