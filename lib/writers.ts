@@ -8,7 +8,6 @@ export type Writer = {
   twitter?: string;
   linkedin?: string;
   articleCount: number;
-  mpesaPhone?: string;
   featured?: boolean;
 };
 
@@ -20,8 +19,7 @@ export const writers: Writer[] = [
     role: "Lead Writer & Editor",
     bio: "Lead Writer & Editor at The Shilingi Times covering African markets, monetary policy, currency movements, and fintech infrastructure.",
     twitter: "https://x.com/shilingiapp",
-    articleCount: 4,
-    mpesaPhone: "254711000000",
+    articleCount: 1,
     featured: true,
   },
   {
@@ -29,11 +27,10 @@ export const writers: Writer[] = [
     slug: "finesse",
     name: "Finesse",
     role: "Writer & Tech Lead",
-    bio: "Writer & Tech Lead building Shilingi's software platform and writing sharp, analytical breakdowns on personal finance, money psychology, and tech-driven wealth creation.",
+    bio: "Writer & Tech Lead building Shilingi's software platform and writing practical breakdowns on personal finance, money habits, and tech-driven wealth building.",
     twitter: "https://x.com/shilingiapp",
     linkedin: "https://linkedin.com/company/shilingi",
     articleCount: 3,
-    mpesaPhone: "254700000000",
     featured: true,
   },
   {
@@ -41,10 +38,9 @@ export const writers: Writer[] = [
     slug: "felix-omariba",
     name: "Felix Omariba",
     role: "Growth Lead & Writer",
-    bio: "Growth Lead & Writer for The Shilingi Times driving audience expansion and commercial partnerships while publishing actionable guides on Money Market Funds and wealth building.",
+    bio: "Growth Lead & Writer at The Shilingi Times covering Money Market Funds, Treasury yields, and everyday saving strategies across East Africa.",
     twitter: "https://x.com/shilingiapp",
-    articleCount: 2,
-    mpesaPhone: "254722000000",
+    articleCount: 1,
     featured: true,
   },
 ];
@@ -55,6 +51,8 @@ export function getWriterById(id: string): Writer | undefined {
 
 export function getWriterByName(name: string): Writer | undefined {
   return writers.find(
-    (w) => w.name.toLowerCase() === name.toLowerCase() || name.toLowerCase().includes(w.name.toLowerCase())
+    (w) =>
+      w.name.toLowerCase() === name.toLowerCase() ||
+      name.toLowerCase().includes(w.name.toLowerCase())
   );
 }
