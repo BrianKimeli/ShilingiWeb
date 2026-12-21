@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Libre_Baskerville } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const viewport: Viewport = {
-  themeColor: "#003322",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f9f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#121514" },
+  ],
+  colorScheme: "light dark",
 };
 
 const inter = Inter({
@@ -57,6 +60,20 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('shilingi_theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -65,10 +82,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${libreBaskerville.variable} h-full antialiased`}
-      style={{ colorScheme: "light" }}
     >
-      <body className="min-h-full flex flex-col bg-[#fafaf8] text-slate-900">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-[var(--surface)] text-[var(--ink-primary)]">
+        {children}
+      </body>
     </html>
   );
 }

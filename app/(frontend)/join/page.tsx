@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import Image from "next/image";
 import { ExternalLink, Smartphone, Download, Loader2 } from "lucide-react";
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.finesse.shilingi";
@@ -10,18 +9,14 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.finess
 function JoinContent() {
   const searchParams = useSearchParams();
   const code = searchParams.get("code");
-  const [redirecting, setRedirecting] = useState(true);
 
   useEffect(() => {
-    // 1. Target deep link URL
     const appDeepLink = code
       ? `shilingi://join?code=${encodeURIComponent(code)}`
       : "shilingi://open";
 
-    // 2. Attempt to open installed app
     window.location.href = appDeepLink;
 
-    // 3. Fallback to Google Play Store after 2 seconds if app is not installed
     const timer = setTimeout(() => {
       window.location.href = PLAY_STORE_URL;
     }, 2000);
@@ -36,7 +31,6 @@ function JoinContent() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#fafaf8] px-4 py-12 text-center">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
-        {/* App Brand Icon */}
         <div className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-[#008060] shadow-md">
           <div className="text-3xl font-bold text-white">S</div>
         </div>
@@ -46,22 +40,21 @@ function JoinContent() {
           <span>Opening Shilingi</span>
         </div>
 
-        <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl font-serif">
+        <h1 className="mt-2 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">
           Joining Shilingi Chama...
         </h1>
 
-        <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-          Connecting you to your savings group. We are opening the Shilingi app on your phone, or taking you to Google Play if you don't have it installed yet.
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          Connecting you to your savings group. We are opening the Shilingi app on your phone, or taking you to Google Play if you don&apos;t have it installed yet.
         </p>
 
         {code && (
-          <div className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 text-xs font-mono font-semibold text-slate-800">
+          <div className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 font-mono text-xs font-semibold text-slate-800">
             <span>Invite Code:</span>
-            <span className="text-[#008060] font-bold">{code}</span>
+            <span className="font-bold text-[#008060]">{code}</span>
           </div>
         )}
 
-        {/* Manual Action Buttons if browser blocks automatic custom scheme */}
         <div className="mt-8 space-y-3">
           <a
             href={appDeepLink}
@@ -84,7 +77,7 @@ function JoinContent() {
         </div>
 
         <p className="mt-6 text-[11px] text-slate-400">
-          Shilingi · Group Savings & Financial Intelligence
+          Shilingi · Group Savings &amp; Financial Intelligence
         </p>
       </div>
     </div>

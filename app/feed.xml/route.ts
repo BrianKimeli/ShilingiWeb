@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAllPublishedArticles } from "@/lib/server-cms";
+import { getPublishedArticles } from "@/lib/payload-articles";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "@/lib/site";
 
 function escapeXml(unsafe: string): string {
@@ -12,12 +12,15 @@ function escapeXml(unsafe: string): string {
 }
 
 export async function GET() {
-  const articles = getAllPublishedArticles();
+  const articles = await getPublishedArticles();
 
   const itemsXml = articles
     .map((art) => {
       const link = `${SITE_URL}/times/${art.slug}`;
-      const pubDate = new Date(art.date).toUTCString();
+      const parsedDate = new Date(art.date);
+      const pubDate = Number.isNaN(parsedDate.getTime())
+        ? new Date().toUTCString()
+        : parsedDate.toUTCString();
 
       return `    <item>
       <title>${escapeXml(art.title)}</title>

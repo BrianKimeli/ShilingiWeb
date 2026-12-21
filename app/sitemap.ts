@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
-import { getAllPublishedArticles } from "@/lib/server-cms";
+import { getAllWriters, getPublishedArticles } from "@/lib/payload-articles";
 import { SITE_URL } from "@/lib/site";
 import { categoriesList } from "@/lib/articles";
-import { writers } from "@/lib/writers";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getAllPublishedArticles();
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, writers] = await Promise.all([
+    getPublishedArticles(),
+    getAllWriters(),
+  ]);
 
   const articleUrls = articles.map((article) => ({
     url: `${SITE_URL}/times/${article.slug}`,
