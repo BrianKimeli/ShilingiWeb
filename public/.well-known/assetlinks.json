@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.finesse.shilingi",
+      "sha256_cert_fingerprints": [
+        "C8:4D:9D:BE:95:D1:60:A5:07:E3:3F:04:4F:30:DB:C6:B3:4B:B8:AC:95:EB:9B:D7:17:39:B3:FF:68:7D:80:A9"
+      ]
+    }
+  }
+]

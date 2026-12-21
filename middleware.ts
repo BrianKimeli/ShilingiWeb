@@ -9,8 +9,9 @@ export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
   const host = request.headers.get("host")?.split(":")[0];
 
-  // 1. Bypass Payload admin, studio redirect, api, feeds, legal pages, join redirect, and root metadata
+  // 1. Bypass Payload admin, studio redirect, api, feeds, legal pages, join redirect, well-known, and root metadata
   const isBypassPath =
+    url.pathname.startsWith("/.well-known") ||
     url.pathname.startsWith("/admin") ||
     url.pathname.startsWith("/studio") ||
     url.pathname.startsWith("/api") ||
