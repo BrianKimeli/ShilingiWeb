@@ -19,8 +19,8 @@ export function AuthorLine({ article }: { article: Article }) {
 
 export function HeroArticle({ article }: { article: Article }) {
   return (
-    <Link href={`/times/${article.slug}`} className="group block">
-      <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] transition hover:border-[var(--accent)]/50">
+    <Link href={`/times/${article.slug}`} className="group block active:scale-[0.995] transition-transform">
+      <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-[0_0_18px_var(--accent-glow)] active:border-[var(--accent)]/70 active:shadow-[0_0_18px_var(--accent-glow)]">
         {article.coverImage ? (
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-subtle)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -49,7 +49,7 @@ export function HeroArticle({ article }: { article: Article }) {
             )}
           </div>
 
-          <h2 className="times-headline mt-3 text-2xl font-bold leading-snug text-[var(--ink-primary)] transition group-hover:text-[var(--accent)] sm:text-[1.95rem]">
+          <h2 className="times-headline mt-3 text-2xl font-bold leading-snug text-[var(--ink-primary)] transition-all duration-200 group-hover:text-[var(--accent)] group-hover:[text-shadow:0_0_12px_var(--accent-glow)] group-active:text-[var(--accent)] group-active:[text-shadow:0_0_14px_var(--accent-glow)] sm:text-[1.95rem]">
             {article.title}
           </h2>
 
@@ -73,7 +73,7 @@ export function ArticleRow({ article }: { article: Article }) {
   return (
     <Link
       href={`/times/${article.slug}`}
-      className="group block h-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 transition hover:border-[var(--accent)]/50 sm:p-5"
+      className="group block h-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-[0_0_14px_var(--accent-glow)] active:scale-[0.99] active:border-[var(--accent)]/70 active:shadow-[0_0_16px_var(--accent-glow)] sm:p-5"
     >
       <article className="flex h-full flex-col justify-between gap-3">
         <div className="flex items-start justify-between gap-3">
@@ -88,7 +88,7 @@ export function ArticleRow({ article }: { article: Article }) {
                 </span>
               )}
             </div>
-            <h3 className="times-headline mt-1.5 text-lg font-bold leading-snug text-[var(--ink-primary)] transition group-hover:text-[var(--accent)]">
+            <h3 className="times-headline mt-1.5 text-lg font-bold leading-snug text-[var(--ink-primary)] transition-all duration-200 group-hover:text-[var(--accent)] group-hover:[text-shadow:0_0_12px_var(--accent-glow)] group-active:text-[var(--accent)] group-active:[text-shadow:0_0_14px_var(--accent-glow)]">
               {article.title}
             </h3>
             <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--ink-secondary)]">

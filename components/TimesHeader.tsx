@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Search, Rss } from "lucide-react";
 import { APP_NAME, APP_URL, SITE_TAGLINE } from "@/lib/site";
 import { categoriesList } from "@/lib/articles";
@@ -9,9 +10,18 @@ import SearchModal from "./times/SearchModal";
 import ThemeToggle from "./ThemeToggle";
 
 export default function TimesHeader() {
+  const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+
+  const isTopStories = pathname === "/times" || pathname === "/";
+  const isCategoryActive = (cat: string) => {
+    const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return (
+      pathname === `/times/category/${slug}` || pathname === `/category/${slug}`
+    );
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,9 +48,8 @@ export default function TimesHeader() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface)]/95 backdrop-blur-md transition-transform duration-300 ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={`sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface)]/95 backdrop-blur-md transition-transform duration-300 ${isVisible ? "translate-y-0" : "-translate-y-full"
+          }`}
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           {/* Compact utility row */}
@@ -96,12 +105,12 @@ export default function TimesHeader() {
 
           {/* Refined compact masthead */}
           <div className="py-2.5 text-center sm:py-3.5">
-            <Link href="/times" className="group inline-block">
-              <span className="times-masthead text-2xl font-extrabold italic tracking-tight text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+            <Link href="/times" className="group inline-block active:scale-[0.99] transition-transform">
+              <span className="times-masthead text-2xl font-extrabold italic tracking-tight text-[var(--ink-primary)] transition-all duration-200 group-hover:text-[var(--accent)] group-hover:[text-shadow:0_0_18px_var(--accent-glow)] group-active:text-[var(--accent)] group-active:[text-shadow:0_0_18px_var(--accent-glow)] sm:text-4xl">
                 The Shilingi Times
               </span>
+              <div className="mx-auto mt-2 h-0.5 w-28 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent shadow-[0_0_10px_var(--accent)] transition-all duration-300 group-hover:w-36 group-hover:shadow-[0_0_14px_var(--accent)] group-active:w-36 group-active:shadow-[0_0_14px_var(--accent)]" />
             </Link>
-            <div className="mx-auto mt-2 h-0.5 w-28 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent shadow-[0_0_10px_var(--accent)]" />
             <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-[11px]">
               {SITE_TAGLINE}
             </p>
@@ -114,19 +123,32 @@ export default function TimesHeader() {
           >
             <Link
               href="/times"
-              className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:text-[13px]"
+              aria-current={isTopStories ? "page" : undefined}
+              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${
+                isTopStories
+                  ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
+                  : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
+              }`}
             >
               Top Stories
             </Link>
-            {categoriesList.map((cat) => (
-              <Link
-                key={cat}
-                href={`/times/category/${encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
-                className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:text-[13px]"
-              >
-                {cat}
-              </Link>
-            ))}
+            {categoriesList.map((cat) => {
+              const active = isCategoryActive(cat);
+              return (
+                <Link
+                  key={cat}
+                  href={`/times/category/${encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
+                  aria-current={active ? "page" : undefined}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${
+                    active
+                      ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
+                      : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
+                  }`}
+                >
+                  {cat}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </header>
