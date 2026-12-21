@@ -116,19 +116,18 @@ export default function TimesHeader() {
             </p>
           </div>
 
-          {/* Scrollable compact beat navigation */}
+          {/* Scrollable compact topic navigation */}
           <nav
-            aria-label="Editorial Beats"
+            aria-label="Topics"
             className="scrollbar-none flex items-center gap-1 overflow-x-auto border-t border-[var(--border-subtle)] py-1.5 sm:justify-center sm:gap-1.5"
           >
             <Link
               href="/times"
               aria-current={isTopStories ? "page" : undefined}
-              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${
-                isTopStories
-                  ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
-                  : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
-              }`}
+              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${isTopStories
+                ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
+                : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
+                }`}
             >
               Top Stories
             </Link>
@@ -139,11 +138,10 @@ export default function TimesHeader() {
                   key={cat}
                   href={`/times/category/${encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
                   aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${
-                    active
-                      ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
-                      : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
-                  }`}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${active
+                    ? "bg-[var(--accent)] font-semibold text-white shadow-[0_0_12px_var(--accent-glow)]"
+                    : "font-medium text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_var(--accent-glow)] active:bg-[var(--accent-soft)] active:text-[var(--accent)] active:shadow-[0_0_12px_var(--accent-glow)]"
+                    }`}
                 >
                   {cat}
                 </Link>

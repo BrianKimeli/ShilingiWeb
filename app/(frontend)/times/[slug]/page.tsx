@@ -162,41 +162,6 @@ export default async function ArticlePage({ params }: PageProps) {
           <AdPlacement type="sponsored" sponsor={sponsoredSlot} />
           <AppConversionCard />
 
-          {/* Writer attribution stays cleanly on the article page */}
-          <div className="mt-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-5">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] text-base font-bold text-white">
-                {writer.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={writer.avatarUrl}
-                    alt={writer.name}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  writer.name.charAt(0)
-                )}
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
-                  About the Author
-                </span>
-                <h3 className="times-headline text-base font-bold text-[var(--ink-primary)] sm:text-lg">
-                  {writer.name}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                  {writer.bio}
-                </p>
-                <Link
-                  href={`/times/writers/${writer.id}`}
-                  className="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline"
-                >
-                  More from {writer.name} →
-                </Link>
-              </div>
-            </div>
-          </div>
-
           {related.length > 0 && (
             <section className="mt-10 space-y-3">
               <h3 className="border-b border-[var(--border-subtle)] pb-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">

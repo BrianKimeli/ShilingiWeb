@@ -51,7 +51,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
       <div className="mt-4 border-b border-[var(--border-subtle)] pb-5">
         <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
-          Beat Archive
+          Topic
         </span>
         <h1 className="times-headline mt-1 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
           {categoryName}
@@ -66,7 +66,7 @@ export default async function CategoryPage({ params }: PageProps) {
           categoryArticles.map((art) => <ArticleRow key={art.slug} article={art} />)
         ) : (
           <p className="col-span-full py-12 text-center text-sm text-[var(--ink-muted)]">
-            No articles published in this beat yet. Check back soon.
+            No articles published in this topic yet. Check back soon.
           </p>
         )}
       </div>

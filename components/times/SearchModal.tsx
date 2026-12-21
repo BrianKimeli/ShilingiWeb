@@ -118,7 +118,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           <input
             type="text"
             autoFocus
-            placeholder="Search stories, topics, or beats..."
+            placeholder="Search stories, topics, or categories..."
             value={query}
             onChange={(e) => {
               const next = e.target.value;

@@ -22,7 +22,7 @@ export default async function TimesFooter() {
 
           <div>
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-              Beats
+              Topics
             </h4>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium">
               <li>

@@ -59,7 +59,7 @@ export default function TimesFeedClient({ articles, categories }: Props) {
         </div>
       ) : (
         <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] py-10 text-center text-sm text-[var(--ink-muted)]">
-          No stories in this beat yet. Check back soon.
+          No stories in this topic yet. Check back soon.
         </p>
       )}
     </section>
