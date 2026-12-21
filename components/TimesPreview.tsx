@@ -15,7 +15,7 @@ export default async function TimesPreview() {
               The Shilingi Times
             </span>
             <h2 className="times-masthead mt-1 text-2xl font-bold italic text-[var(--ink-primary)] sm:text-3xl">
-              Plain Money Talk for East Africa
+              Your Financial Daily
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)]">
               Practical stories on budgeting, chamas, Treasury bills, Money Market Funds, and building wealth over time.

@@ -219,7 +219,7 @@ export function SubscribeInsiderModal({
               The Shilingi Dispatch
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Plain-English money talk, Treasury and MMF updates, and practical business insights sent to your inbox.
+              Sharp notes on money, Treasury yields, MMFs, and business sent to your inbox.
             </p>
 
             <form onSubmit={handleSubscribe} className="mt-5 space-y-3.5">

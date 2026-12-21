@@ -14,7 +14,7 @@ export const TIMES_URL =
 export const SITE_URL = TIMES_URL;
 
 export const SITE_DESCRIPTION =
-  "Plain money talk for Africa and beyond. Budgeting, saving, and building wealth without the jargon.";
+  "Practical reporting on money, markets, business, and personal finance across East Africa.";
 
 export function getHostname(url: string, fallback: string): string {
   try {

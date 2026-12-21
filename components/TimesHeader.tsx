@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Search, Rss } from "lucide-react";
-import { APP_NAME, APP_URL } from "@/lib/site";
+import { APP_NAME, APP_URL, SITE_TAGLINE } from "@/lib/site";
 import { categoriesList } from "@/lib/articles";
 import SearchModal from "./times/SearchModal";
 import ThemeToggle from "./ThemeToggle";
@@ -101,8 +101,9 @@ export default function TimesHeader() {
                 The Shilingi Times
               </span>
             </Link>
-            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-[11px]">
-              Plain Money Talk for East Africa
+            <div className="mx-auto mt-2 h-0.5 w-28 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent shadow-[0_0_10px_var(--accent)]" />
+            <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-[11px]">
+              {SITE_TAGLINE}
             </p>
           </div>
 

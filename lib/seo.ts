@@ -104,7 +104,7 @@ export function websiteJsonLd() {
 }
 
 const defaultTimesOg = buildOgImageUrl({
-  title: "Plain money talk for Africa and beyond.",
+  title: "Money, Markets, and Business Across East Africa",
   category: "Daily Edition",
 });
 

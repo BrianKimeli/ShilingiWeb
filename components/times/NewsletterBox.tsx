@@ -108,7 +108,7 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
           The Shilingi Morning Brief
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Plain-spoken money breakdowns, Treasury updates, and practical chama notes delivered straight to your inbox.
+          Practical money notes, Treasury updates, and chama insights delivered straight to your inbox.
         </p>
 
         {submittedMessage ? (
