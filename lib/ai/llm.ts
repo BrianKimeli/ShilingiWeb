@@ -9,13 +9,13 @@ export interface EditorialLLM {
 
 /**
  * Provider factory supporting free-tier LLMs:
- * - Gemini (GEMINI_API_KEY / GOOGLE_API_KEY) -> gemini-2.5-flash by default
+ * - Gemini (GEMINI_API_KEY / GOOGLE_API_KEY) -> gemini-3.5-flash-lite by default
  * - OpenAI-compatible (AI_API_KEY / OPENAI_API_KEY + optional AI_BASE_URL for Groq / OpenRouter / Cloudflare Workers AI)
  */
 export function getEditorialLLM(temperature = 0.6): EditorialLLM {
   const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (geminiKey) {
-    const modelName = process.env.AI_MODEL || "gemini-2.5-flash";
+    const modelName = process.env.AI_MODEL || "gemini-3.5-flash-lite";
     return {
       model: new ChatGoogleGenerativeAI({
         apiKey: geminiKey,

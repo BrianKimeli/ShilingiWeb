@@ -20,7 +20,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       configured: true,
       provider: "gemini",
-      model: process.env.AI_MODEL || "gemini-2.5-flash",
+      model: process.env.AI_MODEL || "gemini-3.5-flash-lite",
     });
   }
 
