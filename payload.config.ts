@@ -18,9 +18,22 @@ import { SiteSettings } from "./globals/SiteSettings";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-const r2Bucket = process.env.R2_BUCKET;
-const r2Endpoint = process.env.R2_ENDPOINT;
-const r2PublicUrl = process.env.R2_PUBLIC_URL?.replace(/\/$/, "");
+const s3Endpoint = process.env.R2_ENDPOINT || process.env.AWS_ENDPOINT_URL_S3;
+const s3Bucket =
+  process.env.R2_BUCKET ||
+  process.env.S3_BUCKET ||
+  (process.env.AWS_ENDPOINT_URL_S3 ? "uploads" : undefined);
+const s3AccessKeyId =
+  process.env.R2_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID || "";
+const s3SecretAccessKey =
+  process.env.R2_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY || "";
+const s3Region = process.env.R2_ENDPOINT
+  ? "auto"
+  : process.env.AWS_REGION || "auto";
+const s3PublicUrl = (process.env.R2_PUBLIC_URL || process.env.S3_PUBLIC_URL)?.replace(
+  /\/$/,
+  ""
+);
 
 export default buildConfig({
   admin: {
@@ -49,28 +62,30 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    ...(r2Bucket && r2Endpoint
+    ...(s3Bucket && s3Endpoint && s3AccessKeyId && s3SecretAccessKey
       ? [
           s3Storage({
             collections: {
               media: {
-                ...(r2PublicUrl
+                ...(s3PublicUrl
                   ? {
                       generateFileURL: ({ filename: fileName, prefix }) =>
-                        prefix ? `${r2PublicUrl}/${prefix}/${fileName}` : `${r2PublicUrl}/${fileName}`,
+                        prefix
+                          ? `${s3PublicUrl}/${prefix}/${fileName}`
+                          : `${s3PublicUrl}/${fileName}`,
                     }
                   : {}),
               },
             },
-            bucket: r2Bucket,
+            bucket: s3Bucket,
             config: {
               forcePathStyle: true,
-              region: "auto",
+              region: s3Region,
               credentials: {
-                accessKeyId: process.env.R2_ACCESS_KEY_ID || "",
-                secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || "",
+                accessKeyId: s3AccessKeyId,
+                secretAccessKey: s3SecretAccessKey,
               },
-              endpoint: r2Endpoint,
+              endpoint: s3Endpoint,
             },
           }),
         ]

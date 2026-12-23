@@ -15,11 +15,18 @@ function buildOgImageUrl(params: {
   return `${SITE_URL}/api/og?${sp.toString()}`;
 }
 
+function resolveAbsoluteImageUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  if (url.startsWith("/")) return `${SITE_URL}${url}`;
+  return `${SITE_URL}/${url}`;
+}
+
 export function buildArticleMetadata(article: Article): Metadata {
   const url = `${SITE_URL}/times/${article.slug}`;
   const title = article.title;
   const ogImage =
-    article.coverImage ||
+    resolveAbsoluteImageUrl(article.coverImage) ||
     buildOgImageUrl({
       title: article.title,
       category: article.category,
@@ -63,7 +70,7 @@ export function buildArticleMetadata(article: Article): Metadata {
 
 export function articleJsonLd(article: Article) {
   const image =
-    article.coverImage ||
+    resolveAbsoluteImageUrl(article.coverImage) ||
     buildOgImageUrl({
       title: article.title,
       category: article.category,
