@@ -5,6 +5,17 @@ import { APP_URL, TIMES_URL, getHostname } from "@/lib/site";
 const TIMES_HOST = getHostname(TIMES_URL, "shilingitimes.vercel.app");
 const APP_HOST = getHostname(APP_URL, "shilingiapp.vercel.app");
 
+// Single-domain mode: Times lives at "/", the app landing page lives at "/app".
+const SINGLE_HOST = TIMES_HOST === APP_HOST;
+
+// Old hosts that should redirect to the canonical host in single-domain mode.
+const LEGACY_HOSTS = new Set([
+  "www.shilingi.net",
+  "times.shilingi.net",
+  "shilingitimes.vercel.app",
+  "shilingiapp.vercel.app",
+]);
+
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
   const host = request.headers.get("host")?.split(":")[0];
@@ -27,7 +38,40 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Handling the dedicated Blog Domain
+  // 2. Single-domain mode (e.g. shilingi.net serves both Times and app landing)
+  if (SINGLE_HOST) {
+    // Legacy hosts -> canonical host
+    if (host && host !== TIMES_HOST && LEGACY_HOSTS.has(host)) {
+      let path = url.pathname.replace(/^\/times(?=\/|$)/, "") || "/";
+      if (host === "shilingiapp.vercel.app" && path === "/") path = "/app";
+      return NextResponse.redirect(
+        new URL(`${path}${url.search}`, TIMES_URL),
+        308
+      );
+    }
+
+    if (host === TIMES_HOST) {
+      // /app -> existing app landing page (root route)
+      if (url.pathname === "/app" || url.pathname === "/app/") {
+        url.pathname = "/";
+        return NextResponse.rewrite(url);
+      }
+
+      if (url.pathname === "/") {
+        url.pathname = "/times";
+        return NextResponse.rewrite(url);
+      }
+
+      if (!url.pathname.startsWith("/times")) {
+        url.pathname = `/times${url.pathname}`;
+        return NextResponse.rewrite(url);
+      }
+    }
+
+    return NextResponse.next();
+  }
+
+  // 3. Two-domain mode: dedicated Blog Domain
   if (host === TIMES_HOST) {
     if (url.pathname === "/") {
       url.pathname = "/times";
@@ -40,7 +84,7 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // 3. Handling the Main App Domain
+  // 4. Two-domain mode: main app domain
   if (host === APP_HOST && url.pathname.startsWith("/times")) {
     const cleanPath = url.pathname.replace(/^\/times/, "");
     return NextResponse.redirect(new URL(`${TIMES_URL}${cleanPath}`, request.url));
