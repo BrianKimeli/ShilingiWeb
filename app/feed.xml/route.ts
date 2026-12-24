@@ -17,7 +17,7 @@ export async function GET() {
   const itemsXml = articles
     .map((art) => {
       const link = `${SITE_URL}/times/${art.slug}`;
-      const parsedDate = new Date(art.date);
+      const parsedDate = new Date(art.publishedAt || art.date);
       const pubDate = Number.isNaN(parsedDate.getTime())
         ? new Date().toUTCString()
         : parsedDate.toUTCString();

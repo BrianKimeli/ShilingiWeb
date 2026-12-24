@@ -53,10 +53,19 @@ export function buildArticleMetadata(article: Article): Metadata {
       title,
       description: article.description,
       siteName: SITE_NAME,
-      publishedTime: article.date,
+      publishedTime: article.publishedAt || article.date,
+      modifiedTime: article.updatedAt || article.publishedAt,
+      section: article.category,
       authors: [article.author],
       locale: "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: article.coverImageAlt || title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -78,25 +87,51 @@ export function articleJsonLd(article: Article) {
       readTime: article.readTimeMinutes,
     });
 
+  const author =
+    article.writerId === "shilingi-times-editorial-desk"
+      ? {
+          "@type": "Organization",
+          name: article.author,
+          url: `${SITE_URL}/times/writers/${article.writerId}`,
+        }
+      : {
+          "@type": "Person",
+          name: article.author,
+          url: `${SITE_URL}/times/writers/${article.writerId}`,
+        };
+
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     description: article.description,
     image: [image],
-    author: {
-      "@type": "Person",
-      name: article.author,
-    },
-    datePublished: article.date,
+    author,
+    datePublished: article.publishedAt || article.date,
+    dateModified: article.updatedAt || article.publishedAt || article.date,
     articleSection: article.category,
+    keywords: (article.subTags || []).join(", ") || undefined,
     inLanguage: "en",
-    mainEntityOfPage: `${SITE_URL}/times/${article.slug}`,
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/times/${article.slug}`,
     },
+    publisher: organizationJsonLd(),
+  };
+}
+
+export function organizationJsonLd() {
+  return {
+    "@type": "NewsMediaOrganization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/shilingi-icon.png`,
+      width: 512,
+      height: 512,
+    },
+    sameAs: ["https://x.com/shilingiapp"],
   };
 }
 
@@ -107,6 +142,8 @@ export function websiteJsonLd() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    inLanguage: "en",
+    publisher: organizationJsonLd(),
   };
 }
 
@@ -118,10 +155,16 @@ const defaultTimesOg = buildOgImageUrl({
 export const timesHomeMetadata: Metadata = {
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
-  alternates: { canonical: `${SITE_URL}/times` },
+  alternates: {
+    canonical: SITE_URL,
+    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
+  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
-    url: `${SITE_URL}/times`,
+    url: SITE_URL,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,

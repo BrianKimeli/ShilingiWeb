@@ -4,12 +4,12 @@ export const APP_NAME = "Shilingi";
 
 export const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
-  "https://shilingiapp.vercel.app";
+  "https://shilingi.net";
 
 export const TIMES_URL =
   process.env.NEXT_PUBLIC_TIMES_URL?.replace(/\/$/, "") ??
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://shilingitimes.vercel.app";
+  "https://shilingi.net";
 
 export const SITE_URL = TIMES_URL;
 
