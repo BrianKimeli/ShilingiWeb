@@ -51,7 +51,7 @@ export async function POST(request: Request) {
         return NextResponse.json({
           success: true,
           alreadySubscribed: true,
-          message: "You are already subscribed to The Shilingi Times.",
+          message: "You are already on The Shilingi Times email list.",
         });
       }
 
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: true,
         alreadySubscribed: false,
-        message: "Welcome back! Your subscription has been reactivated.",
+        message: "You are back on the list. We will email you when the briefing launches.",
       });
     }
 
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       alreadySubscribed: false,
-      message: "Welcome! You are now subscribed to The Shilingi Times.",
+      message: "You are on the list. We will email you when the briefing launches.",
     });
   } catch (err) {
     console.error("Newsletter subscribe error:", err);

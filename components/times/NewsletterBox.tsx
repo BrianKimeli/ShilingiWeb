@@ -33,7 +33,7 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
         return;
       }
       setSubmittedMessage(
-        data?.message || "You are subscribed. Watch your inbox for our next briefing."
+        data?.message || "You are on the list. We will email you when the briefing launches."
       );
       setEmail("");
     } catch {
@@ -49,14 +49,14 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
         <div className="flex items-center gap-2 text-[var(--accent)]">
           <Mail className="h-4 w-4" />
           <span className="text-[11px] font-bold uppercase tracking-[0.12em]">
-            Morning Brief
+            Shilingi Times email list
           </span>
         </div>
         <h3 className="times-headline mt-2 text-base font-bold text-[var(--ink-primary)]">
-          Smart money notes, straight to your inbox
+          Get the next Shilingi briefing
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-          Free weekly insights on saving, yields, and East African markets.
+          Join the list and we will email you when the briefing is available.
         </p>
 
         {submittedMessage ? (
@@ -86,7 +86,7 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
                 </>
               ) : (
                 <>
-                  Subscribe Free <ArrowRight className="h-3.5 w-3.5" />
+                  Join the list <ArrowRight className="h-3.5 w-3.5" />
                 </>
               )}
             </button>
@@ -108,7 +108,8 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
           The Shilingi Morning Brief
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Practical money notes, Treasury updates, and chama insights delivered straight to your inbox.
+          Join the list for practical money notes, Treasury updates, and chama insights when the
+          briefing launches.
         </p>
 
         {submittedMessage ? (
@@ -138,7 +139,7 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
                 </>
               ) : (
                 <>
-                  Subscribe <ArrowRight className="h-4 w-4" />
+                  Join the list <ArrowRight className="h-4 w-4" />
                 </>
               )}
             </button>
@@ -148,7 +149,7 @@ export default function NewsletterBox({ compact = false }: NewsletterBoxProps) {
         {error && <p className="mt-2.5 text-xs font-medium text-rose-500">{error}</p>}
 
         <p className="mt-3 text-xs text-[var(--ink-muted)]">
-          Free editorial briefing. Zero spam, unsubscribe anytime.
+          No briefing emails are sent yet. You can ask us to remove your address at any time.
         </p>
       </div>
     </section>
