@@ -54,6 +54,7 @@ type RawArticleDoc = {
   authorName?: string | null;
   publishedDate?: string | null;
   createdAt?: string | null;
+  updatedAt?: string | null;
   category?: string | null;
   readTimeMinutes?: number | null;
   featured?: boolean | null;
@@ -62,6 +63,8 @@ type RawArticleDoc = {
   likesCount?: number | null;
   coverImage?: MaybeMedia;
   coverImageUrl?: string | null;
+  coverImageAlt?: string | null;
+  coverImageCredit?: string | null;
   subTags?: Array<{ tag?: string | null }> | null;
 };
 
@@ -70,6 +73,12 @@ function resolveMediaUrl(media: MaybeMedia, fallbackUrl?: string | null): string
     return media.url;
   }
   return fallbackUrl || undefined;
+}
+
+function toIso(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
 
 function formatDisplayDate(raw?: string | null): string {
@@ -123,6 +132,18 @@ function mapArticleDoc(doc: RawArticleDoc): Article {
     isPremium: Boolean(doc.isPremium),
     likesCount: typeof doc.likesCount === "number" ? doc.likesCount : 0,
     coverImage: resolveMediaUrl(doc.coverImage, doc.coverImageUrl),
+    coverImageAlt:
+      doc.coverImageAlt ||
+      (doc.coverImage && typeof doc.coverImage === "object" && "alt" in doc.coverImage
+        ? ((doc.coverImage as { alt?: string | null }).alt ?? undefined) || undefined
+        : undefined),
+    coverImageCredit:
+      doc.coverImageCredit ||
+      (doc.coverImage && typeof doc.coverImage === "object" && "caption" in doc.coverImage
+        ? ((doc.coverImage as { caption?: string | null }).caption ?? undefined) || undefined
+        : undefined),
+    publishedAt: toIso(doc.publishedDate || doc.createdAt),
+    updatedAt: toIso(doc.updatedAt || doc.publishedDate || doc.createdAt),
     subTags: Array.isArray(doc.subTags)
       ? doc.subTags.map((item) => item?.tag).filter((t): t is string => Boolean(t))
       : [],

@@ -156,11 +156,25 @@ export interface Article {
    * Optional fallback author display name when no writer profile is linked.
    */
   authorName?: string | null;
+  /**
+   * Required to publish. Use an owned or properly licensed image, not an AI-generated image.
+   */
   coverImage?: (number | null) | Media;
   /**
-   * Optional external cover image URL fallback.
+   * Optional external image URL. Published articles using this must also include alt text and source/credit below.
    */
   coverImageUrl?: string | null;
+  /**
+   * Describe what is visible in an external cover image.
+   */
+  coverImageAlt?: string | null;
+  /**
+   * Image source, photographer, or license credit for an external cover image.
+   */
+  coverImageCredit?: string | null;
+  /**
+   * Original publication date. Keep this date when editing an existing article.
+   */
   publishedDate?: string | null;
   /**
    * Automatically calculated from content on save.
@@ -231,6 +245,7 @@ export interface Media {
   id: number;
   alt: string;
   caption?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -256,7 +271,7 @@ export interface Comment {
    */
   authorEmail?: string | null;
   body: string;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'approved' | 'pending' | 'rejected';
   updatedAt: string;
   createdAt: string;
 }
@@ -432,6 +447,8 @@ export interface ArticlesSelect<T extends boolean = true> {
   authorName?: T;
   coverImage?: T;
   coverImageUrl?: T;
+  coverImageAlt?: T;
+  coverImageCredit?: T;
   publishedDate?: T;
   wordCount?: T;
   readTimeMinutes?: T;
@@ -490,6 +507,7 @@ export interface WritersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

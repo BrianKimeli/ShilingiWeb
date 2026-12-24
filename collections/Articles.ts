@@ -195,12 +195,57 @@ export const Articles: CollectionConfig = {
       name: "coverImage",
       type: "upload",
       relationTo: "media",
+      validate: (
+        value: unknown,
+        { siblingData }: { siblingData?: Record<string, unknown> }
+      ) => {
+        if (siblingData?._status !== "published") return true;
+
+        const externalUrl =
+          typeof siblingData.coverImageUrl === "string"
+            ? siblingData.coverImageUrl.trim()
+            : "";
+        if (!value && !externalUrl) {
+          return "Published articles need a relevant cover image.";
+        }
+        if (externalUrl && !value) {
+          if (typeof siblingData.coverImageAlt !== "string" || !siblingData.coverImageAlt.trim()) {
+            return "Add descriptive alt text for the external cover image.";
+          }
+          if (
+            typeof siblingData.coverImageCredit !== "string" ||
+            !siblingData.coverImageCredit.trim()
+          ) {
+            return "Add the image source or credit for the external cover image.";
+          }
+        }
+        return true;
+      },
+      admin: {
+        description:
+          "Required to publish. Use an owned or properly licensed image, not an AI-generated image.",
+      },
     },
     {
       name: "coverImageUrl",
       type: "text",
       admin: {
-        description: "Optional external cover image URL fallback.",
+        description:
+          "Optional external image URL. Published articles using this must also include alt text and source/credit below.",
+      },
+    },
+    {
+      name: "coverImageAlt",
+      type: "text",
+      admin: {
+        description: "Describe what is visible in an external cover image.",
+      },
+    },
+    {
+      name: "coverImageCredit",
+      type: "text",
+      admin: {
+        description: "Image source, photographer, or license credit for an external cover image.",
       },
     },
     {
@@ -209,6 +254,7 @@ export const Articles: CollectionConfig = {
       defaultValue: () => new Date().toISOString(),
       admin: {
         position: "sidebar",
+        description: "Original publication date. Keep this date when editing an existing article.",
       },
     },
     {

@@ -22,8 +22,16 @@ export type Article = {
   isPremium?: boolean;
   likesCount?: number;
   coverImage?: string;
+  coverImageAlt?: string;
+  coverImageCredit?: string;
+  /** ISO 8601 publish date (used for SEO, sitemap, RSS). */
+  publishedAt?: string;
+  /** ISO 8601 last-updated date. */
+  updatedAt?: string;
   subTags?: string[];
 };
+
+import { editorialRefresh } from "./editorial-refresh";
 
 export const categoriesList: ArticleCategory[] = [
   "Tech",
@@ -334,6 +342,34 @@ Policy shifts matter, and smart savers pay attention to them. Still, the investo
     subTags: ["policy", "markets", "bonds"],
   },
 ];
+
+for (const [slug, update] of Object.entries(editorialRefresh)) {
+  const existing = articles.find((article) => article.slug === slug);
+  if (existing) {
+    Object.assign(existing, update);
+    continue;
+  }
+
+  if (update.title && update.description && update.content && update.category) {
+    articles.push({
+      id: `editorial-${slug}`,
+      slug,
+      title: update.title,
+      description: update.description,
+      content: update.content,
+      author: "Finesse",
+      writerId: "finesse",
+      date: "Dec 22, 2026",
+      category: update.category,
+      readTimeMinutes: 5,
+      likesCount: 0,
+      coverImage: update.coverImage,
+      coverImageAlt: update.coverImageAlt,
+      coverImageCredit: update.coverImageCredit,
+      subTags: update.subTags,
+    });
+  }
+}
 
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);

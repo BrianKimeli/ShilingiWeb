@@ -22,11 +22,11 @@ export function HeroArticle({ article }: { article: Article }) {
     <Link href={`/times/${article.slug}`} className="group block active:scale-[0.995] transition-transform">
       <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-[0_0_18px_var(--accent-glow)] active:border-[var(--accent)]/70 active:shadow-[0_0_18px_var(--accent-glow)]">
         {article.coverImage ? (
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-subtle)]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-subtle)] lg:aspect-[3/2]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={article.coverImage}
-              alt={article.title}
+              alt={article.coverImageAlt || article.title}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
             />
           </div>
@@ -53,7 +53,7 @@ export function HeroArticle({ article }: { article: Article }) {
             {article.title}
           </h2>
 
-          <p className="mt-2.5 line-clamp-3 font-serif text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+          <p className="mt-2.5 line-clamp-2 max-w-2xl font-serif text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
             {article.description}
           </p>
 
@@ -101,7 +101,7 @@ export function ArticleRow({ article }: { article: Article }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={article.coverImage}
-                alt={article.title}
+                alt={article.coverImageAlt || article.title}
                 className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
               />
             </div>

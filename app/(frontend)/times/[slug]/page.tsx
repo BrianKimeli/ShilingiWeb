@@ -67,6 +67,8 @@ export default async function ArticlePage({ params }: PageProps) {
   };
 
   const related = allArticles.filter((a) => a.slug !== slug).slice(0, 2);
+  const unsplashPhotographer = article.coverImageCredit?.match(/^Photo by (.+?) via Unsplash/i)?.[1];
+  const unsplashSource = article.coverImageCredit?.match(/https:\/\/unsplash\.com\/photos\/[^\s]+/i)?.[0].replace(/[),.]+$/, "");
 
   return (
     <>
@@ -137,16 +139,35 @@ export default async function ArticlePage({ params }: PageProps) {
         </div>
 
         {article.coverImage && (
-          <div className="mx-auto max-w-4xl px-4 pt-6">
+          <figure className="mx-auto max-w-3xl px-4 pt-6">
             <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={article.coverImage}
-                alt={article.title}
-                className="max-h-[440px] w-full object-cover"
+                alt={article.coverImageAlt || article.title}
+                className="max-h-[380px] w-full object-contain"
               />
             </div>
-          </div>
+            {article.coverImageCredit && (
+              <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
+                {unsplashPhotographer && unsplashSource ? (
+                  <>
+                    Photo by {unsplashPhotographer} via{" "}
+                    <a
+                      href={unsplashSource}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2 hover:text-[var(--accent)]"
+                    >
+                      Unsplash
+                    </a>
+                  </>
+                ) : (
+                  article.coverImageCredit
+                )}
+              </figcaption>
+            )}
+          </figure>
         )}
 
         <div className="mx-auto max-w-[68ch] px-4 pt-6">
