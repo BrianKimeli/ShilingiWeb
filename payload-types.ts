@@ -72,6 +72,8 @@ export interface Config {
     media: Media;
     comments: Comment;
     subscribers: Subscriber;
+    enquiries: Enquiry;
+    'enquiry-exports': EnquiryExport;
     sponsors: Sponsor;
     users: User;
     'payload-kv': PayloadKv;
@@ -86,6 +88,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'enquiry-exports': EnquiryExportsSelect<false> | EnquiryExportsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -290,20 +294,46 @@ export interface Subscriber {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sponsors".
+ * via the `definition` "enquiries".
  */
-export interface Sponsor {
+export interface Enquiry {
   id: number;
+  /**
+   * Auto-generated reference code shown to the submitter.
+   */
+  referenceCode: string;
   name: string;
-  placement: 'leaderboard' | 'in-article' | 'sponsored';
-  badge?: string | null;
-  title: string;
-  description: string;
-  ctaLabel?: string | null;
-  url: string;
-  active?: boolean | null;
-  startsAt?: string | null;
-  endsAt?: string | null;
+  email: string;
+  organization?: string | null;
+  region: 'kenya' | 'uganda' | 'tanzania' | 'rwanda' | 'east-africa' | 'other';
+  enquiryType: 'advertising' | 'partnership' | 'editorial' | 'general';
+  message: string;
+  /**
+   * Kenya Data Protection Act 2019 privacy consent.
+   */
+  consentGiven: boolean;
+  consentTimestamp?: string | null;
+  status: 'new' | 'in_review' | 'responded' | 'archived';
+  /**
+   * Assigned editor or commercial owner.
+   */
+  owner?: (number | null) | User;
+  /**
+   * Internal follow-up notes (never visible publicly).
+   */
+  internalNotes?: string | null;
+  /**
+   * Immutable history of status, owner, and note changes.
+   */
+  auditLog?:
+    | {
+        timestamp: string;
+        actor: string;
+        action: string;
+        details: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -338,6 +368,41 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * Append-only audit log of enquiry CSV exports.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-exports".
+ */
+export interface EnquiryExport {
+  id: number;
+  exportedAt: string;
+  actor?: (number | null) | User;
+  actorEmail: string;
+  rowCount: number;
+  filters?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sponsors".
+ */
+export interface Sponsor {
+  id: number;
+  name: string;
+  placement: 'leaderboard' | 'in-article' | 'sponsored';
+  badge?: string | null;
+  title: string;
+  description: string;
+  ctaLabel?: string | null;
+  url: string;
+  active?: boolean | null;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -382,6 +447,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'subscribers';
         value: number | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'enquiry-exports';
+        value: number | EnquiryExport;
       } | null)
     | ({
         relationTo: 'sponsors';
@@ -542,6 +615,48 @@ export interface SubscribersSelect<T extends boolean = true> {
   status?: T;
   source?: T;
   subscribedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  referenceCode?: T;
+  name?: T;
+  email?: T;
+  organization?: T;
+  region?: T;
+  enquiryType?: T;
+  message?: T;
+  consentGiven?: T;
+  consentTimestamp?: T;
+  status?: T;
+  owner?: T;
+  internalNotes?: T;
+  auditLog?:
+    | T
+    | {
+        timestamp?: T;
+        actor?: T;
+        action?: T;
+        details?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-exports_select".
+ */
+export interface EnquiryExportsSelect<T extends boolean = true> {
+  exportedAt?: T;
+  actor?: T;
+  actorEmail?: T;
+  rowCount?: T;
+  filters?: T;
   updatedAt?: T;
   createdAt?: T;
 }

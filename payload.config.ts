@@ -13,6 +13,8 @@ import { Articles } from "./collections/Articles";
 import { Subscribers } from "./collections/Subscribers";
 import { Comments } from "./collections/Comments";
 import { Sponsors } from "./collections/Sponsors";
+import { Enquiries } from "./collections/Enquiries";
+import { EnquiryExports } from "./collections/EnquiryExports";
 import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
@@ -55,7 +57,17 @@ export default buildConfig({
       titleSuffix: " | Shilingi Times CMS",
     },
   },
-  collections: [Articles, Writers, Media, Comments, Subscribers, Sponsors, Users],
+  collections: [
+    Articles,
+    Writers,
+    Media,
+    Comments,
+    Subscribers,
+    Enquiries,
+    EnquiryExports,
+    Sponsors,
+    Users,
+  ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: payloadSecret || "dev-secret-change-in-production",
