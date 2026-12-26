@@ -82,6 +82,11 @@ export default async function TimesFooter() {
                 </li>
               )}
               <li>
+                <Link href="/contact" className="hover:text-[var(--accent)]">
+                  Contact &amp; Partnerships
+                </Link>
+              </li>
+              <li>
                 <Link href="/feed.xml" target="_blank" className="hover:text-[var(--accent)]">
                   RSS Feed
                 </Link>

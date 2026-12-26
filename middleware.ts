@@ -41,6 +41,7 @@ export function middleware(request: NextRequest) {
     url.pathname.startsWith("/api") ||
     url.pathname.startsWith("/privacy") ||
     url.pathname.startsWith("/terms") ||
+    url.pathname.startsWith("/contact") ||
     url.pathname.startsWith("/join") ||
     url.pathname === "/feed.xml" ||
     url.pathname === "/ads.txt" ||
