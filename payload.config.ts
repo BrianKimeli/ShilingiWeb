@@ -18,6 +18,13 @@ import { SiteSettings } from "./globals/SiteSettings";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+const payloadSecret = process.env.PAYLOAD_SECRET;
+if (!payloadSecret && process.env.NODE_ENV === "production") {
+  throw new Error(
+    "PAYLOAD_SECRET environment variable is required in production."
+  );
+}
+
 const s3Endpoint = process.env.R2_ENDPOINT || process.env.AWS_ENDPOINT_URL_S3;
 const s3Bucket =
   process.env.R2_BUCKET ||
@@ -51,7 +58,7 @@ export default buildConfig({
   collections: [Articles, Writers, Media, Comments, Subscribers, Sponsors, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || "dev-secret-change-in-production",
+  secret: payloadSecret || "dev-secret-change-in-production",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
