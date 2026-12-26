@@ -49,7 +49,7 @@ export const websitePrivacySections: PrivacySection[] = [
   {
     title: "1. Who We Are",
     content:
-      "The Shilingi Times (shilingi.net) is an independent publication on money, markets and personal finance across East Africa. It is operated by Brian Kimeli, operating publicly as FinesseQ ('we', 'us', or 'our'), who is the data controller for the personal data described in this section. This section covers the website only. The Shilingi Android app is covered by the app policy above.",
+      "The Shilingi Times (shilingi.net) is an independent publication on money, markets and personal finance across East Africa. It is operated by Brian Kimeli, operating publicly as FinesseQ ('we', 'us', or 'our'), who is the data controller for the personal data described in this section. This section covers the website only. The Shilingi Android app is covered by its own privacy policy at shilingi.net/privacy.",
   },
   {
     title: "2. What We Collect",

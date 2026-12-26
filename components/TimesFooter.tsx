@@ -87,12 +87,12 @@ export default async function TimesFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-[var(--accent)]">
+                <Link href="/times/privacy" className="hover:text-[var(--accent)]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-[var(--accent)]">
+                <Link href="/times/terms" className="hover:text-[var(--accent)]">
                   Terms of Service
                 </Link>
               </li>
