@@ -13,10 +13,19 @@ import { Articles } from "./collections/Articles";
 import { Subscribers } from "./collections/Subscribers";
 import { Comments } from "./collections/Comments";
 import { Sponsors } from "./collections/Sponsors";
+import { Enquiries } from "./collections/Enquiries";
+import { EnquiryExports } from "./collections/EnquiryExports";
 import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+
+const payloadSecret = process.env.PAYLOAD_SECRET;
+if (!payloadSecret && process.env.NODE_ENV === "production") {
+  throw new Error(
+    "PAYLOAD_SECRET environment variable is required in production."
+  );
+}
 
 const s3Endpoint = process.env.R2_ENDPOINT || process.env.AWS_ENDPOINT_URL_S3;
 const s3Bucket =
@@ -48,10 +57,20 @@ export default buildConfig({
       titleSuffix: " | Shilingi Times CMS",
     },
   },
-  collections: [Articles, Writers, Media, Comments, Subscribers, Sponsors, Users],
+  collections: [
+    Articles,
+    Writers,
+    Media,
+    Comments,
+    Subscribers,
+    Enquiries,
+    EnquiryExports,
+    Sponsors,
+    Users,
+  ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || "dev-secret-change-in-production",
+  secret: payloadSecret || "dev-secret-change-in-production",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
