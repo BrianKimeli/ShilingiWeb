@@ -49,7 +49,7 @@ export default async function TimesHomePage() {
                     className="group block py-3 first:pt-0 last:pb-0"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="font-serif text-lg font-bold leading-none text-[var(--accent)]/60">
+                      <span className="font-serif text-lg font-bold leading-none text-[var(--accent)]">
                         0{idx + 1}
                       </span>
                       <div className="min-w-0">
